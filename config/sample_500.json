@@ -1,0 +1,13 @@
+[
+  {"race_code": 1, "depression": "recorded", "visits": 100},
+  {"race_code": 1, "depression": "not_recorded", "visits": 100},
+  {"race_code": 2, "depression": "recorded", "visits": 100},
+  {"race_code": 2, "depression": "not_recorded", "visits": 100},
+  {"race_code": 3, "depression": "recorded", "visits": 9},
+  {"race_code": 3, "depression": "not_recorded", "visits": 43},
+  {"race_code": 4, "depression": "not_recorded", "visits": 14},
+  {"race_code": 5, "depression": "recorded", "visits": 2},
+  {"race_code": 5, "depression": "not_recorded", "visits": 12},
+  {"race_code": 6, "depression": "recorded", "visits": 4},
+  {"race_code": 6, "depression": "not_recorded", "visits": 16}
+]

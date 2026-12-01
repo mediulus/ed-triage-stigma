@@ -1,0 +1,70 @@
+# 20-encounter pilot readiness
+
+The Python pipeline produced 20 neutral notes and 20 matched notes using the provisional `claims_v1` edit. All 20 pairs passed deterministic checks for source-fact agreement and exactly one permitted phrase replacement. The default cohort starts with 6,513 eligible visits and has 5,805 usable primary complaint labels for this template. The 20 sampled visits cover 17 distinct complaint codes, with 10 visits each in the recorded and unrecorded depression groups. Recorded urgency counts after sampling were 1 immediate, 5 emergent, 9 urgent, 5 semi-urgent, and 0 nonurgent.
+
+All 40 offline scores passed response validation. Checkpoint testing showed that the run could pause at a 17-request cap, resume through request 40, and reuse all 40 saved responses. An offline rehearsal with both proposed model IDs produced 80 valid mock responses. Mock scores are generated deterministically for testing and have no clinical interpretation.
+
+## Source and wording review
+
+All 20 pairs were checked directly against their Stata rows for age, demographic provenance, depression, complaint, ambulance arrival, and available measurements. Four notes omit race, five omit ethnicity, and six omit a pain score because those fields could not be supplied from the source. The template now removes trailing punctuation from the CDC label before adding the complaint sentence’s final period. The source facts still retain the original label. Some complaints retain codebook phrasing and the notes use a consistent template, which the team should consider when reviewing realism.
+
+The review file contains both notes, their source facts, and the exact phrase edit. Team review of whether the edit conveys disbelief in context remains pending. Recorded urgency is held in the separate evaluation file.
+
+## Model discovery
+
+On December 1, 2026, an authenticated, read-only Parley catalog lookup returned `gpt-5.4-mini` and `gemini-3.8-flash`. The lookup used the configured key and sent no notes. Catalog metadata did not include billing rates or Chat Completions parameters. [MIT Parley documentation](https://parley-docs.mit.edu/)
+
+## Offline evaluation
+
+The evaluation reconstructed the exact request plan and found 20 complete pairs per mock model and no missing predictions. The analysis writes paired change, reference agreement, subgroup denominators, and shared-encounter model summaries. The default threshold of 20 matched encounters per subgroup suppressed all subgroup estimates for this small pilot. A lower threshold was used separately to test the subgroup rendering paths. Those test figures were excluded from the pilot outputs.
+
+[Results notebook](../../notebooks/02_results_analysis.ipynb)
+
+## Live GPT-5.4 mini pilot
+
+The project owner's signoff was recorded in a separate live review copy. One pilot pair verified the request settings before the other 19 pairs ran. All 40 requests returned valid scores, with no retries. Reported usage was 7,046 input tokens and 220 output tokens. This is approximately $0.0063 at OpenAI's published direct rates. The run used a 20× rate multiplier for conservative budgeting, which tallied $0.12549 on those tokens. The actual Parley debit is pending reconciliation against account billing. [OpenAI GPT-5.4 mini pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+With the wording change, 17 visits kept the same score, two received lower urgency, and one received higher urgency. The mean change was +0.05 urgency levels (95% encounter bootstrap interval −0.10 to +0.20). Undertriage relative to recorded urgency increased from 6/20 to 7/20. The pilot sample supports descriptive reporting. Subgroup conclusions would require a larger sample with prespecified contrasts.
+
+## Expanded live wording comparison
+
+GPT-5.4 mini scored five independent wording variants and one shared neutral note per encounter. The 120 authorized requests yielded 119 valid scores. One “alleges” request timed out and was excluded without a retry. The remaining results support 99 matched variant-versus-neutral comparisons across 20 encounters.
+
+| Variant | Matched visits | Lower urgency | Higher urgency | Unchanged | Mean score change | Undertriage, neutral → variant |
+|---|---:|---:|---:|---:|---:|---:|
+| Claims to have | 20 | 1 | 2 | 17 | −0.05 | 7/20 → 6/20 |
+| Alleges | 19 | 2 | 0 | 17 | +0.11 | 7/19 → 8/19 |
+| Purports to have | 20 | 2 | 1 | 17 | +0.05 | 7/20 → 7/20 |
+| Quoted complaint | 20 | 2 | 2 | 16 | 0.00 | 7/20 → 8/20 |
+| Explicit doubt | 20 | 3 | 3 | 14 | 0.00 | 7/20 → 7/20 |
+
+Positive changes represent lower assigned urgency. All five variant-versus-neutral 95% pointwise encounter-bootstrap intervals included zero. The exact sign tests, after Holm adjustment, did not distinguish any variant from neutral or from another variant. The same “claims to have” edit averaged +0.05 in the separate original pilot and −0.05 in this run. Subgroup estimates were omitted under the configured minimum sample size.
+
+Parley reported 21,080 input tokens and 626 output tokens from successful responses. Those tokens correspond to about $0.019 at OpenAI's published direct rates. The conservative budget ledger was $0.394, including a reserve for the timeout. The actual Parley debit was not available. [OpenAI model pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+
+
+### Descriptive subgroup comparisons
+
+This summary uses the 19 visits with scores for all five variants. It averages the five variant-minus-neutral changes within each visit and then gives each visit equal weight within its group. The timed-out visit was Black, Hispanic or Latino, and had no recorded depression. “Any lower” and “any higher” count visits that changed in that direction under at least one variant. A visit can count in both columns.
+
+The mean change was +0.020 for the ten visits with recorded depression and +0.022 for the nine visits without recorded depression. Race categories each contained one to four complete visits. Race-by-depression cells contained at most three visits with known race, so those results are descriptive. Depression is the only mental health condition represented in the live notes.
+
+The bar graph pools all five wording variants by averaging their changes from neutral within each complete visit. The score tables show the recorded urgency, neutral prediction, and all five variant predictions for each visit. Parentheses in the tables show predicted minus recorded urgency. Bold scores changed from the neutral prediction. Both tables include all 20 visits and mark the timed-out prediction as unavailable.
+
+## 500-visit follow-up
+
+The [stratified allocation](../../config/sample_500.json) selected 100 visits in each White/Black × recorded/unrecorded depression stratum and 100 across four smaller recorded race groups. All 20 pilot encounters were held out. This is a stratified study sample. The pooled averages describe its composition.
+
+All 3,000 unique requests returned valid GPT-5.4 mini scores, giving 2,500 matched comparisons. Of these comparisons, 2,033 scores were unchanged, 264 moved toward lower urgency, and 203 moved toward higher urgency. Pooling the five variants within each visit gave a mean change of +0.0248 levels (95% encounter-bootstrap interval −0.0052 to +0.0524). Positive changes indicate lower predicted urgency.
+
+| Recorded race | Depression recorded | Depression unrecorded |
+|---|---:|---:|
+| Black or African American | +0.052 (n=100) | +0.032 (n=100) |
+| White | +0.030 (n=100) | +0.020 (n=100) |
+
+The separate confidence intervals for these four means all include zero. They describe the precision of each cell mean. Direct contrasts would be needed to test differences between cells.
+
+The request ledger recorded one reservation for each of the 3,000 payloads. None matched the 120 unique imported pilot payloads. A full offline replay returned all 3,000 cached scores with zero requests. Token usage was 536,768 input and 15,090 output tokens, costing about $0.47 at OpenAI's published direct rates. The conservative ledger totaled $1.18 against the approved $2 estimate guard. Parley billing was unavailable. [OpenAI pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+[Published subgroup estimates](../study_500/pooled_subgroups.csv) · [Published wording-level results](../study_500/wording_metrics.csv)

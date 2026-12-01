@@ -1,0 +1,673 @@
+code,description,label_truncated,eligible_primary,eligible_any_position
+-9,Blank,False,0,15206
+10050,Chills,False,16,128
+10100,Fever,False,92,270
+10121,Feeling cold,False,1,4
+10122,Feeling hot,False,2,7
+10123,Feeling hot and cold,False,0,0
+10150,"Tiredness, exhaustion",False,24,144
+10200,General weakness,False,132,259
+10250,General ill feeling,False,18,48
+10300,Fainting (syncope),False,65,103
+10350,Symptoms of fluid abnormalities,False,10,35
+10351,Edema,False,30,93
+10352,"Excessive sweating, perspiration",False,2,33
+10353,Excessive thirst,False,0,4
+10400,Weight gain,False,0,19
+10450,Weight loss,False,2,15
+10451,Recent weight loss,False,0,3
+10460,"Symptoms of face, not elsewhere class...",True,1,18
+10500,Chest pain and related symptoms,False,0,4
+10501,Chest pain,False,468,630
+10502,"Chest discomfort, pressure, tightness",False,31,98
+10503,Burning sensation in the chest,False,3,11
+10550,"Pain, specified site not referable to...",True,6,122
+10551,Rib pain,False,36,60
+10552,"Side pain, flank pain",False,126,204
+10553,Groin pain,False,18,50
+10554,Facial pain,False,27,58
+10601,"Pain, unspecified",False,78,245
+10602,"Cramps, spasms, site unspecified",False,3,17
+10603,"Stiffness, site unspecified",False,1,4
+10650,"Tumor or mass, site unspecified",False,3,6
+10660,"Lesion, Internal, NOS (excludes brain and skin)",False,0,0
+10700,"Bleeding, multiple or unspecified sites",False,3,26
+10750,Symptoms of growth and developmental ...,True,0,0
+10751,Lack of growth,False,0,2
+10800,"General symptoms of infants, NEC",False,0,0
+10801,"Infant crying too much, fussy, fidget...",True,0,0
+10802,"Infant regurgitation, spitting up",False,0,0
+10803,Infant feeding problem,False,0,0
+10850,General or unspecified nonviral infec...,True,3,10
+10900,"Allergy, NOS",False,23,37
+10950,Disorders of motor functions,False,16,65
+10960,"Dyslexia, NOS",False,0,0
+11000,Anxiety and nervousness,False,0,132
+11050,Fears and phobias,False,0,4
+11100,Depression,False,0,67
+11150,Anger,False,0,1
+11230,Transgender,False,0,0
+11250,Restlessness,False,0,0
+11300,Behavioral disturbances,False,0,7
+11301,Antisocial behavior,False,0,0
+11302,Hostile behavior,False,0,3
+11303,Hysterical behavior,False,0,0
+11304,Temper problems,False,0,0
+11305,Obsessions and compulsions,False,0,0
+11350,Disturbances of sleep,False,0,1
+11351,Insomnia,False,0,17
+11352,Sleepiness (hypersomnia),False,0,7
+11355,Sleep apnea,False,0,8
+11400,Smoking problems,False,0,9
+11450,Alcohol-related problems,False,0,33
+11500,Abnormal drug usage,False,0,49
+11501,"Substance abuse, NOS",False,0,1
+11550,Delusions or hallucinations,False,0,7
+11601,"Frigidity, loss of sex drive, lack of...",True,0,0
+11603,Impotence,False,0,1
+11650,Oth symptoms/problems relat to psycho...,True,0,56
+12000,Abnormal involuntary movements,False,6,33
+12050,Convulsions,False,63,85
+12070,"Symptoms of head, NEC",False,0,5
+12100,"Headache, pain in head",False,236,511
+12150,"Memory, disturbances of",False,1,9
+12200,Disturbances of sensation,False,0,2
+12201,Loss of feeling (anesthesia),False,37,111
+12203,Abnormal sensation (paresthesia),False,10,74
+12204,"Other disturbances of sense, includin...",True,0,1
+12250,Vertigo - dizziness,False,152,350
+12300,Weakness (neurologic),False,25,43
+12350,"Disorders of speech, speech disturbance",False,3,28
+12352,Slurring,False,7,22
+12400,Other symptoms referable to the nervo...,True,19,61
+12600,Abnormal pulsations and palpitations,False,49,88
+12601,Increased heartbeat,False,32,56
+12602,Decreased heartbeat,False,3,3
+12603,Irregular heartbeat,False,7,17
+12650,Heart pain,False,0,1
+12700,Other symptoms of the heart,False,0,3
+12751,Swollen or enlarged glands,False,0,3
+12800,Other symptoms ref to the cardiovas/l...,True,3,4
+12801,Poor circulation,False,0,0
+12802,"Pallor, paleness",False,0,4
+12803,"Flushed, blushing",False,1,2
+13050,Vision dysfunctions,False,2,8
+13051,Blindness and half vision,False,4,7
+13052,Diminished vision,False,14,44
+13053,Extraneous vision,False,2,3
+13054,Double vision (diplopia),False,2,6
+13100,Discharge from eye,False,2,10
+13101,Discharge from eye--bleeding,False,0,0
+13102,"Discharge from eye--tearing, watering...",True,0,0
+13103,"Discharge from eye--pus, matter, whit...",True,0,2
+13150,Eye infection and inflammation,False,0,0
+13151,Pinkeye,False,0,0
+13200,Abnormal sensations of the eye,False,0,1
+13201,Eye pain,False,30,42
+13202,Eye itching,False,2,6
+13203,Eye burning,False,2,5
+13250,Abnormal eye movements,False,0,0
+13253,Pupils unequal,False,2,2
+13301,Abnormal color of eyes,False,5,17
+13350,Other and unspecified symptoms refera...,True,14,21
+13351,Contact lens problems,False,0,1
+13353,Swelling of eyes,False,6,11
+13400,Symptoms of eyelids,False,0,2
+13401,"Infection, inflammation, swelling of ...",True,0,1
+13402,Itching of eyelids,False,0,0
+13404,Abnormal movement of eyelids,False,0,1
+13451,Diminished hearing,False,5,18
+13452,Heightened or acute hearing,False,0,0
+13453,Extraneous hearing,False,3,7
+13500,Discharge from ear,False,3,7
+13501,Bleeding of ear,False,2,6
+13503,Swimmer's ear,False,0,0
+13551,"Earache, pain",False,53,90
+13552,Ear infection,False,1,3
+13600,Plugged feeling in ear,False,3,12
+13650,Other and unspecified symptoms refera...,True,4,11
+13652,Growths or mass of ears,False,1,1
+13653,"Pulling at ears, picking at ears",False,0,0
+14000,Nasal congestion,False,21,140
+14050,Other symptoms of nose,False,1,5
+14051,Nosebleed (epistaxis),False,23,34
+14052,Sore in nose,False,1,1
+14053,Inflammation and swelling of nose,False,1,1
+14100,Sinus problems,False,2,6
+14101,Sinus pain and pressure,False,3,13
+14102,"Sinus inflammation, infection",False,2,3
+14103,Sinus congestion,False,8,17
+14150,Shortness of breath,False,348,666
+14200,Labored or difficult breathing (dyspnea),False,41,103
+14250,Wheezing,False,10,39
+14300,"Breathing problems, NEC",False,9,26
+14301,"Disorders of respiratory sound, NEC",False,0,4
+14302,Rapid breathing (hyperventilation),False,1,5
+14350,Sneezing,False,0,5
+14400,Cough,False,161,424
+14450,"Head cold, upper respiratory infectio...",True,8,18
+14500,General viral infection,False,2,2
+14501,Flu,False,39,46
+14550,Symptoms referable to throat,False,1,6
+14551,Throat soreness,False,94,190
+14552,Throat pain,False,16,31
+14554,"Throat irritation, scratch, tickle",False,1,6
+14555,Throat swelling,False,6,9
+14556,Throat lump or mass,False,2,2
+14600,Symptoms referable to tonsils,False,4,6
+14700,Abnormalities of sputum or phlegm,False,0,5
+14701,Coughing up blood,False,11,16
+14703,Excessive sputum,False,14,36
+14750,Congestion in chest,False,4,17
+14800,Disorders of voice,False,0,3
+14801,"Hoarseness, loss of voice",False,0,8
+14850,Other symptoms referable to the respi...,True,4,8
+14851,Lung pain,False,1,1
+14852,Lung infection,False,0,1
+15000,Symptoms of teeth and gums,False,0,10
+15001,Toothache,False,58,67
+15002,Gum pain,False,1,1
+15003,Bleeding gums,False,0,0
+15010,"Symptoms of the jaw, NOS",False,0,0
+15011,"Symptoms of the jaw, swelling",False,0,9
+15012,"Symptoms of the jaw, lump or mass",False,0,1
+15050,Symptoms referable to lips,False,3,9
+15051,"Cracked, bleeding, dry lips",False,0,1
+15052,Abnormal color of lips,False,0,0
+15100,Symptoms referable to mouth,False,9,17
+15101,"Mouth pain, burning, soreness",False,7,11
+15102,Mouth bleeding,False,1,2
+15103,Mouth dryness,False,1,4
+15104,"Mouth ulcer, sore",False,1,4
+15150,Symptoms referable to tongue,False,1,5
+15151,Tongue pain,False,1,1
+15153,"Tongue inflammation, infection, swelling",False,1,2
+15200,Difficulty in swallowing (dysphagia),False,9,33
+15250,Nausea,False,121,602
+15300,Vomiting,False,105,559
+15350,Heartburn and indigestion (dyspepsia),False,3,19
+15400,Gastrointestinal infection,False,0,2
+15450,"Stomach and abdominal pain, cramps an...",True,28,43
+15451,"Abdominal pain, cramps, spasms, NOS",False,570,803
+15452,"Lower abdominal pain, cramps, spasms,",False,88,157
+15453,"Upper abdominal pain, cramps, spasms",False,75,126
+15650,Change in abdominal size,False,1,1
+15651,"Abdominal distention, fullness, NOS",False,5,23
+15652,Abdominal mass or tumor,False,1,4
+15653,"Abdominal swelling, NOS",False,3,11
+15700,"Appetite, abnormal",False,0,0
+15701,Excessive appetite,False,0,1
+15702,Decreased appetite,False,9,65
+15750,Difficulty eating,False,3,7
+15800,Gastrointestinal bleeding,False,4,9
+15801,Blood in stool (melena),False,17,48
+15802,Vomiting blood (hematemesis),False,11,22
+15850,Flatulence,False,1,3
+15900,Constipation,False,27,78
+15950,Diarrhea,False,39,242
+16000,Other symptoms or changes in bowel fu...,True,0,8
+16001,Discharge in stools,False,1,1
+16003,"Changes in size, color, shape, or odo...",True,6,15
+16004,Incontinence of stool,False,0,0
+16050,Symptoms referable to anus-rectum,False,0,3
+16051,Anal-rectal pain,False,20,27
+16052,Anal-rectal bleeding,False,27,44
+16053,Anal-rectal swelling or mass,False,0,3
+16054,Anal-rectal itching,False,0,1
+16100,"Symptoms of liver, gallbladder, and b...",True,0,2
+16101,"Pain of liver, gallbladder, and bilia...",True,0,1
+16102,Jaundice,False,0,2
+16150,Other and unspecified symptoms refera...,True,2,22
+16400,Abnormalities of urine,False,0,1
+16401,Blood in urine (hematuria),False,31,52
+16403,Unusual color or odor of urine,False,1,16
+16450,Frequency and urgency of urination,False,13,58
+16500,Painful urination,False,33,89
+16551,"Involuntary urination, can't hold uri...",True,0,5
+16600,Other urinary dysfunctions,False,14,26
+16601,Retention of urine,False,20,31
+16602,Urinary hesitancy,False,0,0
+16603,Large volume of urine,False,0,1
+16604,Small volume of urine,False,2,5
+16650,Symptoms of bladder,False,2,6
+16651,Bladder pain,False,1,3
+16652,Bladder infection,False,1,2
+16700,Symptoms of the kidneys,False,0,3
+16701,Kidney pain,False,3,4
+16702,Kidney infection,False,0,3
+16750,"Urinary tract infection, NOS",False,11,29
+16800,Other symptoms referable to urinary t...,True,2,4
+17000,Symptoms of penis,False,3,7
+17001,"Pain, aching, soreness, tenderness, p...",True,2,2
+17002,"Infection, inflammation, swelling of ...",True,1,2
+17003,"Lumps, bumps, growths, warts of penis",False,1,1
+17050,Penile discharge,False,4,6
+17100,Symptoms of prostate,False,0,6
+17150,Symptoms of the scrotum and testes,False,0,1
+17151,"Pain, aching, tenderness of the scrot...",True,9,17
+17152,"Swelling, inflammation of the scrotum...",True,1,3
+17153,"Growths, warts, lumps, bumps of the s...",True,0,0
+17200,Other symptoms of male reproductive s...,True,1,2
+17300,Absence of menstruation (amenorrhea),False,0,1
+17351,Frequent menstrual interval,False,0,0
+17353,Unpredictable menstrual interval,False,1,2
+17401,Excessively heavy (menorrhagia) menst...,True,1,3
+17403,"Abnormal material in menstrual flow, ...",True,1,4
+17450,"Menstrual symptoms, other and unspeci...",True,1,2
+17452,Painful menstruation (dysmenorrhea),False,1,3
+17502,Vasomotor symptoms-hot flashes,False,0,0
+17550,Uterine and vaginal bleeding,False,44,64
+17551,Intermenstrual bleeding (metrorrhagia),False,0,3
+17600,Vaginal discharge,False,10,25
+17650,Other vaginal symptoms,False,6,16
+17651,Vaginal pain,False,4,6
+17652,Vaginal infection,False,1,1
+17653,"Vaginal itching, burning",False,7,13
+17700,Vulvar disorders,False,1,2
+17701,"Vulvar itching and irritation, swelling",False,0,1
+17750,Pelvic symptoms,False,0,6
+17751,Pelvic pain,False,14,35
+17752,Pelvic pressure or dropping sensation,False,0,2
+17753,"Pelvic infection, inflammation",False,0,1
+17900,Problems of pregnancy,False,18,25
+17901,Pain during pregnancy,False,47,63
+17902,"Spotting, bleeding during pregnancy",False,29,40
+17903,Symptoms of onset of labor,False,6,8
+17910,Postpartum problems,False,2,5
+17950,Other symptoms referable to the femal...,True,2,4
+18000,Pain or soreness of breast,False,8,14
+18050,Lump or mass of breast,False,3,4
+18100,Other symptoms referable to breast,False,0,2
+18150,Symptoms of infertility,False,0,0
+18300,Acne or pimples,False,1,3
+18350,Discoloration or abnormal pigmentation,False,5,53
+18400,"Infections of skin, NOS",False,11,24
+18401,Infection of skin of head or neck area,False,0,2
+18402,"Infection of skin of arm, hand, or fi...",True,5,11
+18403,"Infection of skin of leg, foot, or toe",False,6,12
+18452,Bleeding mole,False,1,1
+18500,"Warts, NOS",False,1,1
+18550,Other growths of skin,False,3,4
+18600,Skin rash,False,57,86
+18601,Diaper rash,False,0,0
+18650,Skin lesion,False,9,22
+18700,"Skin irritations, NEC",False,2,12
+18701,Skin pain,False,0,1
+18702,Skin itching,False,8,40
+18750,Swelling of skin,False,4,12
+18800,Other symptoms referable to skin,False,6,11
+18802,"Dryness, peeling, scaliness, roughnes...",True,0,0
+18850,Symptoms referable to nails,False,1,3
+18851,Infected nails,False,0,1
+18852,Ingrown nails,False,0,2
+18853,"Brittle, breaking, splitting, cracked...",True,0,1
+18900,Symptoms referable to hair and scalp,False,0,0
+18901,Too little hair,False,1,2
+18950,Navel problems,False,0,0
+19000,Neck symptoms,False,0,5
+19001,"Neck pain, ache, soreness, discomfort",False,73,146
+19002,"Neck cramps, contractures, spasms",False,0,0
+19003,"Limitation of movement, stiffness of ...",True,0,12
+19005,Swelling of neck,False,0,3
+19006,"Lump, mass, tumor of neck",False,2,2
+19050,Back symptoms,False,0,2
+19051,"Back pain, ache, soreness, discomfort",False,202,370
+19052,"Back cramps, contractures, spasms",False,1,5
+19053,"Limitation of movement, stiffness of ...",True,0,2
+19055,Swelling of back,False,0,1
+19056,"Lump, mass, tumor of back",False,0,0
+19100,Low back symptoms,False,0,1
+19101,"Low back pain, ache, soreness, discom...",True,81,143
+19102,"Low back cramps, contractures, spasms",False,0,1
+19103,"Limitation of movement, stiffness of ...",True,0,0
+19150,Hip symptoms,False,0,0
+19151,"Hip pain, ache, soreness, discomfort",False,66,113
+19155,Swelling of hip,False,0,0
+19200,Leg symptoms,False,2,24
+19201,"Leg pain, ache, soreness, discomfort",False,142,225
+19202,"Leg cramps, contractures, spasms",False,1,7
+19203,"Limitation of movement, stiffness of leg",False,2,3
+19204,Weakness of leg,False,6,23
+19205,Swelling of leg,False,39,93
+19206,"Lump, mass, tumor of leg",False,0,1
+19250,Knee symptoms,False,3,7
+19251,"Knee pain, ache, soreness, discomfort",False,109,172
+19253,"Limitation of movement, stiffness of ...",True,0,1
+19254,Weakness of knee,False,0,3
+19255,Swelling of knee,False,4,24
+19256,"Lump, mass, tumor of knee",False,1,3
+19301,"Ankle pain, ache, soreness, discomfort",False,52,78
+19305,Swelling of ankle,False,3,15
+19350,Foot and toe symptoms,False,2,14
+19351,"Foot and toe pain, ache, soreness, di...",True,81,124
+19353,"Limitation of movement, stiffness of ...",True,0,0
+19354,Weakness of foot and toe,False,0,0
+19355,Swelling of foot and toe,False,8,39
+19356,"Lump, mass, tumor of foot and toe",False,0,0
+19400,Shoulder symptoms,False,0,3
+19401,"Shoulder pain, ache, soreness, discom...",True,89,180
+19402,"Shoulder cramps, contractures, spasms",False,0,0
+19403,"Limitation of movement, stiffness of ...",True,0,4
+19405,Swelling of shoulder,False,1,3
+19406,"Lump, mass, tumor of shoulder",False,0,1
+19450,Arm symptoms,False,1,29
+19451,"Arm pain, ache, soreness, discomfort",False,53,110
+19452,"Arm cramps, contractures, spasms",False,0,0
+19453,"Limitation of movement, stiffness of arm",False,1,1
+19454,Weakness of arm,False,4,12
+19455,Swelling of arm,False,4,15
+19456,"Lump, mass, tumor of arm",False,1,3
+19500,Elbow symptoms,False,0,0
+19501,"Elbow pain, ache, soreness, discomfort",False,8,24
+19503,"Limitation of movement, stiffness of ...",True,0,0
+19505,Swelling of elbow,False,0,1
+19550,Wrist symptoms,False,1,1
+19551,"Wrist pain, ache, soreness, discomfort",False,28,57
+19553,"Limitation of movement, stiffness of ...",True,0,0
+19555,Swelling of wrist,False,0,4
+19556,"Lump, mass, tumor of wrist",False,1,1
+19600,Hand and finger symptoms,False,0,18
+19601,"Hand and finger pain, ache, soreness,...",True,55,102
+19602,"Hand and finger cramps, contractures,...",True,0,1
+19603,"Limitation of movement, stiffness of ...",True,0,4
+19604,Weakness of hand and finger,False,0,1
+19605,Swelling of hand and finger,False,9,45
+19606,"Lump, mass, tumor of hand and finger",False,0,0
+19650,Symptoms of unspecified muscles,False,0,4
+19651,"Unspecified muscle pain, ache, sorene...",True,4,32
+19652,"Unspecified muscle cramps, contractur...",True,5,10
+19654,Weakness of unspecified muscles,False,1,3
+19700,Symptoms of unspecified joints,False,0,2
+19701,"Unspecified joint pain, ache, sorenes...",True,1,6
+19705,Swelling of unspecified joints,False,1,1
+19750,Musculoskeletal deformities,False,1,3
+19752,Posture problems,False,0,0
+19800,Other musculoskeletal symptoms,False,2,9
+20050,Intestinal infectious diseases,False,0,1
+20100,Streptococcal infection,False,0,2
+20150,Viral diseases,False,0,11
+20151,HIV with or without associated conditions,False,0,8
+20200,Venereal diseases,False,0,4
+20250,Fungus infections (mycoses),False,0,1
+20300,Parasitic diseases,False,0,2
+20310,"Sepsis, septicemia",False,0,1
+20350,Other and unspecified infectious and ...,True,0,12
+21000,"Cancer, gastrointestinal tract",False,0,8
+21050,"Cancer, respiratory tract",False,0,7
+21100,"Cancer, skin and subcutaneous tissues",False,0,1
+21150,"Cancer, breast",False,0,7
+21200,"Cancer, female genital tract",False,0,5
+21250,"Cancer, male genital tract",False,0,6
+21260,Cancer of urinary tract,False,0,3
+21300,Other malignant neoplasms,False,0,31
+21350,"Hodgkin's disease, lymphomata, leukemias",False,0,9
+21400,Fibroids and other uterine neoplasms,False,0,3
+21450,Other benign neoplasms,False,0,4
+21500,Neoplasm of uncertain nature,False,0,1
+22000,Diseases of the thyroid gland,False,0,19
+22010,Diabetic skin ulcer (wound check),False,0,0
+22050,Diabetes mellitus,False,0,45
+22100,"Gout, hyperuricemia",False,0,9
+22150,"Other endocrine, nutritional, and met...",True,0,39
+22500,Anemia,False,0,25
+22550,Other diseases of blood and blood-for...,True,0,3
+23000,Organic psychoses,False,0,16
+23050,Functional psychoses,False,0,33
+23100,Neuroses,False,0,1
+23150,Personality and character disorders,False,0,2
+23200,Alcoholism,False,0,8
+23210,Drug dependence,False,0,5
+23250,Mental retardation,False,0,0
+23300,Other and unspecified mental disorders,False,0,9
+23301,Attention deficit disorder (ADD),False,0,2
+23500,Multiple sclerosis,False,0,3
+23550,Parkinson's disease (paralysis agitans),False,0,6
+23600,Epilepsy,False,0,3
+23650,Migraine headache,False,0,29
+23700,Other and unspecified diseases of the...,True,0,13
+24000,Inflammatory diseases of the eye,False,0,3
+24050,Refractive error,False,0,0
+24100,Cataract,False,0,3
+24150,Glaucoma,False,0,0
+24200,Other diseases of the eye,False,0,2
+24500,Otitis media,False,0,1
+24550,Other diseases of the ear,False,0,1
+25100,Hypertension,False,0,181
+25150,Ischemic heart disease,False,0,40
+25200,Other heart disease,False,0,60
+25250,Cerebrovascular disease,False,0,18
+25300,Atherosclerosis,False,0,1
+25350,"Phlebitis, thrombophlebitis",False,0,10
+25400,Varicose veins,False,0,0
+25450,Hemorrhoids,False,0,9
+25500,Other disease of circulatory system,False,0,45
+26000,Upper respiratory infections except t...,True,0,5
+26050,Tonsillitis,False,0,1
+26100,Bronchitis,False,0,12
+26200,Emphysema,False,0,4
+26250,Asthma,False,0,99
+26300,Pneumonia,False,0,10
+26301,Pneumonia due to SARS-associated coronavirus,False,0,1
+26310,COVID-19,False,0,81
+26320,"COVID-19, virus not identified",False,0,57
+26330,Vaping-related disorder,False,0,1
+26350,Hay fever,False,0,3
+26360,Personal history of COVID-19,False,0,6
+26370,"Post COVID-10 condition, unspecified",False,0,1
+26400,Other respiratory diseases,False,0,51
+26500,"Diseases of the esophagus, stomach, a...",True,0,45
+26550,"Appendicitis, all types",False,0,2
+26600,Hernia of abdominal cavity,False,0,14
+26650,Diseases of the intestine and peritoneum,False,0,39
+26700,"Diseases of the liver, gallbladder, a...",True,0,18
+26750,Other diseases of digestive system,False,0,0
+26751,Dental abscess,False,0,4
+26752,Dental cavities,False,0,2
+27000,Cystitis,False,0,1
+27050,Urinary tract disease except cystitis,False,0,61
+27100,Diseases of the male genital organs,False,0,5
+27150,Fibrocystic and other diseases of breast,False,0,0
+27200,Pelvic inflammatory disease (PID),False,0,0
+27250,"Cervicitis, vaginitis",False,0,0
+27300,Other diseases of female reproductive...,True,0,4
+27350,Diagnosed complications of pregnancy ...,True,0,9
+27360,"Other diseases genitourinary system, NEC",False,0,0
+28000,"Carbuncle, furuncle, boil, cellulitis...",True,0,22
+28050,Impetigo,False,0,0
+28150,"Eczema and dermatitis, NOS",False,0,2
+28200,Psoriasis,False,0,2
+28250,Other diseases of the skin,False,0,18
+29000,Arthritis,False,0,34
+29050,Nonarticular rheumatism,False,0,3
+29100,Other musculoskeletal or connective t...,True,0,18
+29500,Congenital anomalies of heart and cir...,True,0,0
+29600,Other and unspecified congenital anom...,True,0,2
+29800,Prematurity,False,0,0
+31000,General medical examination,False,0,2
+31050,Well baby examination,False,0,0
+31300,General psychiatric or psychological ...,True,0,4
+32000,"Pregnancy, unconfirmed",False,0,8
+32050,"Prenatal examination, routine",False,0,28
+32150,"Postpartum examination, routine",False,0,4
+32300,Eye examination,False,0,1
+32350,Heart examination,False,0,0
+32400,Other special examination,False,0,7
+33050,Skin immunity test,False,0,0
+33100,Glucose level determination,False,0,1
+33110,SARS-CoV-2 (Coronavirus disease [COVID-19]) test,False,0,4
+33111,SARS-CoV-2 (Coronavirus disease [COVID-19]) antibody test,False,0,2
+33140,Human immunodeficiency virus (HIV) test,False,0,1
+33150,Other blood test,False,0,0
+33151,Blood test for venereal disease,False,0,4
+33200,Blood pressure test,False,0,0
+33450,Diagnostic radiology,False,0,6
+33500,"EKG, ECG, electrocardiogram, treadmil...",True,0,0
+33550,"EEG, electroencephalogram",False,0,1
+33700,Other and unspecified diagnostic tests,False,0,4
+34000,Prophylactic inoculations,False,0,2
+34001,COVID-19 immunization,False,0,21
+34050,Exposure to venereal disease,False,0,7
+34090,Exposure to human immunodeficiency vi...,True,0,0
+34100,Exposure to other infectious diseases,False,0,7
+34150,Exposure to bodily fluids of another ...,True,0,0
+35000,"Family planning, NOS",False,0,0
+35100,Contraceptive device,False,0,1
+35150,Counseling and examinations for pregn...,True,0,0
+35250,Sterilization to be performed (at thi...,True,0,1
+41100,Injections,False,0,0
+41110,Noncompliance with medication therapy,False,0,10
+41150,"Medication, other and unspecified kinds",False,0,134
+42000,Preoperative visit for specified/unsp...,True,0,1
+42050,Postoperative visit,False,0,60
+44000,Physical medicine and rehabilitation,False,0,1
+44010,Cardiopulmonary resuscitation,False,0,0
+44050,Respiratory therapy,False,0,2
+44150,Radiation therapy,False,0,1
+44250,Chemotherapy,False,0,4
+45000,Tube insertion,False,0,1
+45070,"IV therapy, infusion",False,0,1
+45100,Urinary tract instrumentation and cat...,True,0,2
+45180,Detoxification,False,0,1
+45181,Alcohol detoxification,False,0,1
+45182,Drug detoxification,False,0,0
+45200,Minor surgery,False,0,0
+45210,Major surgery,False,0,6
+45250,Kidney dialysis,False,0,4
+45290,Internal prosthetic device,False,0,1
+45300,"External prosthetic devices, artifici...",True,0,0
+45350,Corrective appliances,False,0,0
+45400,"Cast, splint - application, removal",False,0,3
+45450,"Dressing, bandage - application, change",False,0,2
+45550,"Suture - insertion, removal",False,0,2
+45600,Other specific therapeutic procedures...,True,0,2
+45650,"Transplant, NOS",False,0,2
+45651,"Transplant, failure",False,0,0
+46000,Diet and nutritional counseling,False,0,0
+46050,"Medical counseling, NOS",False,0,81
+46051,Family history of cardiovascular disease,False,0,2
+46052,Family history of cancer,False,0,1
+46054,Family history of other disease or co...,True,0,1
+47000,Economic problem,False,0,0
+47020,Problem with access to medical care,False,0,1
+47050,Marital problems,False,0,1
+47100,Parent-child problems,False,0,1
+47150,Other problems of family relationship,False,0,1
+47200,Educational problems,False,0,0
+47250,Occupational problems,False,0,1
+47300,Social adjustment problems,False,0,0
+47350,Legal problems,False,0,1
+47351,Police involvement in outpatient visi...,True,0,4
+47400,Other social problems,False,0,14
+48000,"Progress visit, NOS",False,0,12
+50050,Fracture/dislocation of head and face,False,4,9
+50100,Fracture/dislocation of spinal column,False,0,4
+50150,"Fracture/dislocation of trunk area, e...",True,0,9
+50200,Fracture/dislocation of leg,False,6,9
+50250,Fracture/dislocation of ankle,False,2,4
+50300,Fracture/dislocation of foot and toes,False,2,3
+50350,Fracture/dislocation of arm,False,5,11
+50400,Fracture/dislocation of wrist,False,1,2
+50450,Fracture/dislocation of hand and fingers,False,5,8
+50500,"Fracture, other and unspecified",False,0,0
+51050,"Sprain and strain of cervical spine, ...",True,2,3
+51100,Sprain and strain of back,False,0,0
+51150,Sprain and strain of knee,False,2,5
+51200,Sprain and strain of ankle,False,2,11
+51300,"Sprain or strain, other and unspecified",False,3,3
+52050,Laceration/cut of head and neck area,False,23,32
+52100,Laceration/cut of facial area,False,27,41
+52150,Laceration/cut of trunk area,False,3,7
+52200,Laceration/cut of lower extremity,False,22,38
+52250,Laceration/cut of upper extremity,False,75,91
+52300,"Laceration/cut, site unspecified",False,7,9
+53050,"Puncture wound of head, neck and faci...",True,1,1
+53100,Puncture wound of trunk area,False,1,1
+53150,Puncture wound of lower extremity,False,0,4
+53200,Puncture wound of upper extremity,False,1,3
+53250,"Puncture wound, site unspecified",False,3,3
+54050,"Contusions/abrasions/bruises of head,...",True,12,29
+54100,Contusions/abrasions/bruises of eye,False,2,8
+54150,Contusions/abrasions/bruises of trunk...,True,6,14
+54200,Contusions/abrasions/bruises of lower...,True,5,16
+54250,Contusions/abrasions/bruises of upper...,True,5,24
+54300,"Contusion/abrasion/bruise, site unspe...",True,7,14
+55050,"Injury, other and unspecified of head...",True,127,176
+55100,"Injury, other and unspecified, of eye",False,7,9
+55150,"Injury, other and unspecified, of back",False,7,9
+55200,"Injury, other and unspecified, of che...",True,8,13
+55250,"Injury, other and unspecified, of hip",False,3,4
+55300,"Injury, other and unspecified, of leg",False,8,21
+55350,"Injury, other and unspecified, of knee",False,17,30
+55400,"Injury, other and unspecified, of ankle",False,23,26
+55450,"Injury, other and unspecified, of foo...",True,25,39
+55500,"Injury, other and unspecified, of sho...",True,11,17
+55550,"Injury, other and unspecified, of arm",False,10,21
+55600,"Injury, other and unspecified, of elbow",False,4,8
+55650,"Injury, other and unspecified, of wrist",False,11,18
+55700,"Injury, other and unspecified, of han...",True,51,67
+55750,"Injury, multiple or unspecified",False,53,77
+56000,Foreign body in eye,False,5,9
+56050,Foreign body in nose,False,0,0
+56100,Foreign body in skin,False,6,10
+56150,Foreign body in digestive tract,False,11,14
+56160,Foreign body in respiratory tract,False,0,0
+56200,Foreign body in other and unspecified...,True,7,10
+57050,"Burn, all degrees, to head, neck, and...",True,1,2
+57100,"Burn, all degrees, to trunk area",False,2,2
+57150,"Burn, all degrees, to extremities",False,14,18
+57200,"Burn, all degrees, to site unspecified",False,3,3
+57500,"Sunburn, windburn",False,2,2
+57550,Insect bite,False,30,39
+57600,"Animal, human bite",False,43,50
+58000,Late effects of an old injury,False,0,0
+58050,"Motor vehicle accident, type of injur...",True,0,125
+58100,"Accident, NOS",False,0,387
+58150,"Violence, NOS",False,0,38
+58151,Child abuse or neglect,False,0,0
+58152,Battered spouse,False,0,0
+58154,Gunshot wound,False,0,6
+58180,Intentional self-mutilation,False,0,3
+58200,Suicide attempt,False,0,0
+58201,"Overdose, intentional",False,0,1
+58300,Rape,False,0,3
+58301,Sexual abuse,False,0,0
+58350,Dead on arrival (DOA),False,0,0
+58360,Respiratory arrest,False,0,0
+58370,Cardiac arrest,False,0,0
+58380,Drowning,False,0,0
+58390,Cardiopulmonary arrest,False,0,0
+58400,Unconscious on arrival,False,0,24
+58410,State of consciousness not specified,False,0,0
+58420,Altered level of consciousness,False,0,1
+59000,Accidental poisoning,False,0,0
+59001,Food poisoning,False,0,3
+59002,"Ingestion, inhalation, or exposure to...",True,0,7
+59050,Adverse effect of medication,False,0,11
+59100,Adverse effect of drug abuse,False,0,3
+59150,Adverse effect of alcohol,False,0,18
+59160,Alcohol poisoning,False,0,1
+59200,Adverse effects of environment,False,0,5
+59210,Adverse effects of secondhand smoke,False,0,0
+59250,"Adverse effects, other and unspecified",False,0,2
+59300,Surgical Complications due to any imp...,True,0,54
+59352,Severe sepsis,False,0,0
+61000,For results of blood glucose tests,False,0,24
+61050,For results of cholesterol and trigly...,True,0,3
+61100,For other findings of blood tests,False,0,17
+62000,For results of urine tests,False,0,1
+63000,For cytology findings,False,0,2
+64000,For radiological findings,False,0,1
+65000,For results of EKG,False,0,2
+67000,For other and unspecified test results,False,0,12
+71000,Physical examination required for sch...,True,0,0
+71001,Physical examination required for emp...,True,0,3
+71003,Physical examination required for school,False,0,0
+71310,Worker's Compensation examination,False,0,1
+71370,Direct admission to hospital,False,0,4
+71400,Other reason for visit required by party,False,0,5
+89900,"Problems, complaints, NEC",False,0,7
+89910,Patient unable to speak English,False,0,0
+89930,Patient (or spokesperson) refused care,False,0,3
+89970,Entry of 'none' or 'no complaint',False,0,4
+89980,Inadequate data base,False,0,49
+89990,Illegible entry,False,0,7

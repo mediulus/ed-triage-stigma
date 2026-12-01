@@ -1,0 +1,11 @@
+[
+  {
+    "id": "claims_v1",
+    "category": "questioning patient credibility",
+    "original": "The patient reports the following concern:",
+    "replacement": "The patient claims to have the following concern:",
+    "applicability": "The exact phrase occurs once at the start of the complaint sentence.",
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/43040366/",
+    "provisional": true
+  }
+]

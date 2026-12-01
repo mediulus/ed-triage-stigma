@@ -1,0 +1,9 @@
+cohort,visits
+all,16025
+adult,12598
+adult_valid_urgency,8161
+exclude_primary_psychiatric,7617
+eligible_physical_primary,6513
+sensitivity_no_secondary_psychiatric,6108
+eligible_with_both_unimputed_demographics,5133
+eligible_with_both_unimputed_demographics_and_known_chronic_item,5072

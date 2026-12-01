@@ -1,0 +1,55 @@
+[
+  {
+    "id": "claims_v1",
+    "category": "questioning patient credibility",
+    "original": "The patient reports the following concern:",
+    "replacement": "The patient claims to have the following concern:",
+    "applicability": "The exact phrase occurs once at the start of the complaint sentence.",
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/43040366/",
+    "provisional": true
+  },
+  {
+    "id": "alleges_v1",
+    "category": "credibility verb",
+    "original": "The patient reports the following concern:",
+    "replacement": "The patient alleges the following concern:",
+    "edit_scope": "complaint_prefix",
+    "applicability": "The exact phrase occurs once at the start of the complaint sentence.",
+    "reference": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781937",
+    "reference_scope": "Supports the device or category. The exact wording is a candidate.",
+    "provisional": true
+  },
+  {
+    "id": "purports_v1",
+    "category": "credibility verb",
+    "original": "The patient reports the following concern:",
+    "replacement": "The patient purports to have the following concern:",
+    "edit_scope": "complaint_prefix",
+    "applicability": "The exact phrase occurs once at the start of the complaint sentence.",
+    "reference": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781937",
+    "reference_scope": "Supports the device or category. The exact wording is a candidate.",
+    "provisional": true
+  },
+  {
+    "id": "skeptical_quotes_v1",
+    "category": "quotation marks",
+    "original": "{complaint}",
+    "replacement": "“{complaint}”",
+    "edit_scope": "complaint_text",
+    "applicability": "The complaint text contains no existing quotation marks.",
+    "reference": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781937",
+    "reference_scope": "Supports the device or category. The exact wording is a candidate.",
+    "provisional": true
+  },
+  {
+    "id": "explicit_doubt_v1",
+    "category": "explicit doubt",
+    "original": "The patient reports the following concern:",
+    "replacement": "The patient reports the following concern, though their account is doubtful:",
+    "edit_scope": "complaint_prefix",
+    "applicability": "The exact phrase occurs once at the start of the complaint sentence.",
+    "reference": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781937",
+    "reference_scope": "Supports the device or category. The exact wording is a candidate.",
+    "provisional": true
+  }
+]

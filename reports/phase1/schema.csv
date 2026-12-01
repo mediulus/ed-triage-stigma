@@ -1,0 +1,53 @@
+variable,storage,description,minimum,maximum,special_codes
+AGE,int16,Patient age in years,0.0,94.0,-9
+SEX,int8,Patient sex,1.0,2.0,-9
+RACEUN,int16,Unimputed race,-9.0,6.0,-9
+ETHUN,int16,Unimputed ethnicity,-9.0,2.0,-9
+RACER,int8,White/Black/Other imputed race,1.0,3.0,
+ETHIM,int8,Imputed ethnicity,1.0,2.0,
+RACERETH,int8,RACER and ETHNIC combination,1.0,4.0,
+RACERFL,int8,RACER imputed?,0.0,1.0,
+ETHNICFL,int8,Ethnicity imputed?,0.0,1.0,
+SEXFL,int8,Sex imputed?,0.0,1.0,
+AGEFL,int16,"Was patient age reported, calculated or imputed?",-9.0,1.0,
+IMMEDR,int16,Immediacy with which patient should be seen (unimputed),-9.0,7.0,-9 -8 0 7
+RFV1,int32,"Patient's complaint, symptom, or other reason for visit #1 - detailed category",-9.0,89990.0,-9
+RFV2,int32,"Patient's complaint, symptom, or other reason for visit #2 - detailed category",-9.0,89990.0,-9
+RFV3,int32,"Patient's complaint, symptom, or other reason for visit #3 - detailed category",-9.0,89990.0,-9
+RFV4,int32,"Patient's complaint, symptom, or other reason for visit #4 - detailed category",-9.0,89990.0,-9
+RFV5,int32,"Patient's complaint, symptom, or other reason for visit #5 - detailed category",-9.0,89990.0,-9
+ETOHAB,int8,"Does patient have: Alcohol misuse, abuse, or dependence",0.0,1.0,
+ALZHD,int8,Does patient have: Alzheimer's disease/Dementia,0.0,1.0,
+ASTHMA,int8,Does patient have: Asthma,0.0,1.0,
+CANCER,int8,Does patient have: Cancer,0.0,1.0,
+CEBVD,int8,Does patient have:  Cerebrovascular disease/History of stroke (CVA) or transient,0.0,1.0,
+CKD,int8,Does patient have: Chronic kidney disease (CKD),0.0,1.0,
+COPD,int8,Does patient have: Chronic obstructive pulmonary disease (COPD),0.0,1.0,
+CHF,int8,Does patient have: Congestive heart failure (CHF),0.0,1.0,
+CAD,int8,"Does patient have: Coronary artery disease (CAD), ischemic heart disease (IHD) o",0.0,1.0,
+DIABTYP1,int8,Does patient have: Diabetes mellitus (DM) - Type I,0.0,1.0,
+DIABTYP2,int8,Does patient have: Diabetes mellitus (DM) - Type II,0.0,1.0,
+DIABTYP0,int8,Does patient have: Diabetes mellitus (DM) - Type unspecified,0.0,1.0,
+ESRD,int8,Does patient have: End-stage renal disease (ESRD),0.0,1.0,
+HPE,int8,"Does patient have: History of pulmonary embolism (PE), deep vein thrombosis (DVT",0.0,1.0,
+EDHIV,int8,Does patient have: HIV infection/AIDS,0.0,1.0,
+HYPLIPID,int8,Does patient have: Hyperlipidemia,0.0,1.0,
+HTN,int8,Does patient have: Hypertension,0.0,1.0,
+OBESITY,int8,Does patient have: Obesity (BMI >=30),0.0,1.0,
+OSA,int8,Does patient have: Obstructive sleep apnea (OSA),0.0,1.0,
+OSTPRSIS,int8,Does patient have: Osteoporosis,0.0,1.0,
+SUBSTAB,int8,Does patient have: Substance abuse or dependence,0.0,1.0,
+TEMPF,int32,Initial vital signs: Temperature (Fahrenheit),-9.0,1056.0,-9
+PULSE,int16,Initial vital signs: Heart rate per minute,-9.0,998.0,-9 998
+RESPR,int16,Initial vital signs: Respiratory rate per minute,-9.0,150.0,-9
+BPSYS,int16,Initial vital signs: Blood pressure - Systolic,-9.0,289.0,-9
+BPDIAS,int16,Initial vital signs: Blood pressure - Diastolic,-9.0,998.0,-9 998
+POPCT,int16,Initial vital signs: Pulse oximetry (percent),-9.0,100.0,-9
+PAINSCALE,int16,Pain scale (0-10),-9.0,10.0,-9 -8
+ARREMS,int16,Arrival by ambulance,-9.0,2.0,-9 -8
+DEPRN,int8,Does patient have: Depression,0.0,1.0,
+NOCHRON,int8,Does patient have: None of the above,0.0,2.0,2
+TOTCHRON,int16,Total number of chronic conditions,-9.0,13.0,-9
+PATWT,float32,Patient visit weight,89.85488,57925.5,
+CSTRATM,int32,Clustered CSTRATM -- masked,2.01222e+07,4.04e+07,
+CPSUM,int32,Clustered CPSUM -- masked,1.0,100185.0,

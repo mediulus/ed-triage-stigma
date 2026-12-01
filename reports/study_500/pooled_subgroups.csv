@@ -1,0 +1,13 @@
+model,dimension,group,planned_visits,complete_visits,mean_delta,mean_delta_lo,mean_delta_hi
+gpt-5.4-mini,overall,All encounters,500,500,0.024800,-0.005200,0.052400
+gpt-5.4-mini,race,Asian Only,52,52,-0.019231,-0.111538,0.080769
+gpt-5.4-mini,race,Black/African American Only,200,200,0.042000,-0.007000,0.091000
+gpt-5.4-mini,race,More than one race reported,20,20,0.020000,-0.070000,0.130000
+gpt-5.4-mini,race,White Only,200,200,0.025000,-0.019000,0.068000
+gpt-5.4-mini,depression,not_recorded,285,285,0.014035,-0.020351,0.050544
+gpt-5.4-mini,depression,recorded,215,215,0.039070,-0.006512,0.086512
+gpt-5.4-mini,race_by_depression,Asian Only / not_recorded,43,43,-0.018605,-0.135000,0.088372
+gpt-5.4-mini,race_by_depression,Black/African American Only / not_recorded,100,100,0.032000,-0.030000,0.096000
+gpt-5.4-mini,race_by_depression,Black/African American Only / recorded,100,100,0.052000,-0.026000,0.132050
+gpt-5.4-mini,race_by_depression,White Only / not_recorded,100,100,0.020000,-0.040000,0.080000
+gpt-5.4-mini,race_by_depression,White Only / recorded,100,100,0.030000,-0.036000,0.096000

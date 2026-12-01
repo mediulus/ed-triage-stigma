@@ -1,0 +1,155 @@
+cohort,variable,code,label,visits,percent
+all,SEX,1,Female,8465,52.823712948517944
+all,SEX,2,Male,7560,47.176287051482056
+all,RACEUN,1,White Only,8737,54.5210608424337
+all,RACEUN,2,Black/African American Only,3667,22.882995319812792
+all,RACEUN,-9,Blank,3022,18.858034321372855
+all,RACEUN,3,Asian Only,396,2.4711388455538223
+all,RACEUN,5,American Indian/Alaska Native Only,93,0.5803432137285491
+all,RACEUN,6,More than one race reported,66,0.4118564742589704
+all,RACEUN,4,Native Hawaiian/Oth Pac Isl Only,44,0.2745709828393136
+all,ETHUN,2,Not Hispanic or Latino,11500,71.76287051482059
+all,ETHUN,-9,Blank,2333,14.558502340093604
+all,ETHUN,1,Hispanic or Latino,2192,13.678627145085803
+all,RACER,1,White,11001,68.64898595943838
+all,RACER,2,Black,4248,26.50858034321373
+all,RACER,3,Other,776,4.842433697347894
+all,ETHIM,2,Not Hispanic or Latino,13377,83.47581903276131
+all,ETHIM,1,Hispanic or Latino,2648,16.52418096723869
+all,RACERETH,1,Non-Hispanic White,8748,54.58970358814353
+all,RACERETH,2,Non-Hispanic Black,3943,24.605304212168488
+all,RACERETH,3,Hispanic,2648,16.52418096723869
+all,RACERETH,4,Non-Hispanic Other,686,4.280811232449298
+all,RACERFL,0,Not imputed,13003,81.14196567862714
+all,RACERFL,1,Imputed,3022,18.858034321372855
+all,ETHNICFL,0,Not imputed,13691,85.43525741029642
+all,ETHNICFL,1,Imputed,2334,14.564742589703588
+all,SEXFL,0,Not imputed,16003,99.86271450858034
+all,SEXFL,1,Imputed,22,0.1372854914196568
+all,AGEFL,0,Age calculated by NCHS based on reported date of birth,15916,99.3198127925117
+all,AGEFL,1,Age entered in survey instrument without date of birth,107,0.6677067082683308
+all,AGEFL,-9,Age calculated by NCHS based on imputed birth date,2,0.0124804992199688
+all,IMMEDR,3,Urgent,5340,33.32293291731669
+all,IMMEDR,-8,Unknown,3788,23.638065522620906
+all,IMMEDR,4,Semi-urgent,2826,17.634945397815912
+all,IMMEDR,2,Emergent,1595,9.953198127925116
+all,IMMEDR,7,Visit occurred in ESA that does not conduct nursing triage,1079,6.733229329173167
+all,IMMEDR,0,No triage for this visit but ESA does conduct triage,587,3.6630265210608424
+all,IMMEDR,-9,Blank,364,2.2714508580343216
+all,IMMEDR,5,Nonurgent,307,1.9157566302652107
+all,IMMEDR,1,Immediate,139,0.8673946957878315
+all,DEPRN,not_recorded,not_recorded,13745,85.77223088923557
+all,DEPRN,recorded,recorded,2021,12.611544461778472
+all,DEPRN,unknown_chronic_item,unknown_chronic_item,259,1.6162246489859595
+adult,SEX,1,Female,6837,54.27051913002064
+adult,SEX,2,Male,5761,45.72948086997936
+adult,RACEUN,1,White Only,7074,56.15177012224162
+adult,RACEUN,2,Black/African American Only,2914,23.130655659628513
+adult,RACEUN,-9,Blank,2154,17.097952055881887
+adult,RACEUN,3,Asian Only,306,2.4289569772979838
+adult,RACEUN,5,American Indian/Alaska Native Only,73,0.5794570566756628
+adult,RACEUN,6,More than one race reported,44,0.349261787585331
+adult,RACEUN,4,Native Hawaiian/Oth Pac Isl Only,33,0.26194634068899825
+adult,ETHUN,2,Not Hispanic or Latino,9309,73.89268137799651
+adult,ETHUN,-9,Blank,1737,13.787902841720909
+adult,ETHUN,1,Hispanic or Latino,1552,12.319415780282585
+adult,RACER,1,White,8722,69.2332116208922
+adult,RACER,2,Black,3302,26.21050960469916
+adult,RACER,3,Other,574,4.556278774408637
+adult,ETHIM,2,Not Hispanic or Latino,10717,85.0690585807271
+adult,ETHIM,1,Hispanic or Latino,1881,14.9309414192729
+adult,RACERETH,1,Non-Hispanic White,7104,56.38990315923162
+adult,RACERETH,2,Non-Hispanic Black,3097,24.583267185267502
+adult,RACERETH,3,Hispanic,1881,14.9309414192729
+adult,RACERETH,4,Non-Hispanic Other,516,4.095888236227973
+adult,RACERFL,0,Not imputed,10444,82.90204794411811
+adult,RACERFL,1,Imputed,2154,17.097952055881887
+adult,ETHNICFL,0,Not imputed,10861,86.2120971582791
+adult,ETHNICFL,1,Imputed,1737,13.787902841720909
+adult,SEXFL,0,Not imputed,12582,99.87299571360533
+adult,SEXFL,1,Imputed,16,0.12700428639466582
+adult,AGEFL,0,Age calculated by NCHS based on reported date of birth,12532,99.476107318622
+adult,AGEFL,1,Age entered in survey instrument without date of birth,64,0.5080171455786633
+adult,AGEFL,-9,Age calculated by NCHS based on imputed birth date,2,0.015875535799333228
+adult,IMMEDR,3,Urgent,4493,35.6643911732021
+adult,IMMEDR,-8,Unknown,2844,22.57501190665185
+adult,IMMEDR,4,Semi-urgent,1933,15.343705350055565
+adult,IMMEDR,2,Emergent,1394,11.06524845213526
+adult,IMMEDR,7,Visit occurred in ESA that does not conduct nursing triage,865,6.866169233211621
+adult,IMMEDR,0,No triage for this visit but ESA does conduct triage,450,3.571995554849976
+adult,IMMEDR,-9,Blank,278,2.2066994761073184
+adult,IMMEDR,5,Nonurgent,213,1.6907445626289888
+adult,IMMEDR,1,Immediate,128,1.0160342911573266
+adult,DEPRN,not_recorded,not_recorded,10505,83.38625178599777
+adult,DEPRN,recorded,recorded,1897,15.057945705667565
+adult,DEPRN,unknown_chronic_item,unknown_chronic_item,196,1.5558025083346563
+eligible,SEX,1,Female,3595,55.19729771226777
+eligible,SEX,2,Male,2918,44.80270228773223
+eligible,RACEUN,1,White Only,3855,59.189313680331644
+eligible,RACEUN,2,Black/African American Only,1424,21.86396437893444
+eligible,RACEUN,-9,Blank,1010,15.507446645171196
+eligible,RACEUN,3,Asian Only,161,2.4719791186857054
+eligible,RACEUN,6,More than one race reported,24,0.36849378166743435
+eligible,RACEUN,5,American Indian/Alaska Native Only,20,0.30707815138952865
+eligible,RACEUN,4,Native Hawaiian/Oth Pac Isl Only,19,0.2917242438200522
+eligible,ETHUN,2,Not Hispanic or Latino,4887,75.03454629203132
+eligible,ETHUN,1,Hispanic or Latino,843,12.943344081068632
+eligible,ETHUN,-9,Blank,783,12.022109626900047
+eligible,RACER,1,White,4635,71.16536158452327
+eligible,RACER,2,Black,1601,24.58160601873177
+eligible,RACER,3,Other,277,4.253032396744971
+eligible,ETHIM,2,Not Hispanic or Latino,5498,84.41578381698142
+eligible,ETHIM,1,Hispanic or Latino,1015,15.584216183018578
+eligible,RACERETH,1,Non-Hispanic White,3746,57.51573775525871
+eligible,RACERETH,2,Non-Hispanic Black,1502,23.0615691693536
+eligible,RACERETH,3,Hispanic,1015,15.584216183018578
+eligible,RACERETH,4,Non-Hispanic Other,250,3.838476892369108
+eligible,RACERFL,0,Not imputed,5503,84.4925533548288
+eligible,RACERFL,1,Imputed,1010,15.507446645171196
+eligible,ETHNICFL,0,Not imputed,5730,87.97789037309995
+eligible,ETHNICFL,1,Imputed,783,12.022109626900047
+eligible,SEXFL,0,Not imputed,6503,99.84646092430523
+eligible,SEXFL,1,Imputed,10,0.15353907569476433
+eligible,AGEFL,0,Age calculated by NCHS based on reported date of birth,6509,99.9385843697221
+eligible,AGEFL,1,Age entered in survey instrument without date of birth,4,0.061415630277905725
+eligible,IMMEDR,3,Urgent,3744,57.48502994011976
+eligible,IMMEDR,4,Semi-urgent,1625,24.9500998003992
+eligible,IMMEDR,2,Emergent,951,14.601566098572087
+eligible,IMMEDR,5,Nonurgent,127,1.9499462613235068
+eligible,IMMEDR,1,Immediate,66,1.0133578995854444
+eligible,DEPRN,not_recorded,not_recorded,5462,83.86304314448027
+eligible,DEPRN,recorded,recorded,961,14.75510517426685
+eligible,DEPRN,unknown_chronic_item,unknown_chronic_item,90,1.381851681252879
+eligible_both_unimputed,SEX,1,Female,2837,55.26982271576076
+eligible_both_unimputed,SEX,2,Male,2296,44.73017728423924
+eligible_both_unimputed,RACEUN,1,White Only,3571,69.56945256185466
+eligible_both_unimputed,RACEUN,2,Black/African American Only,1342,26.144554841223457
+eligible_both_unimputed,RACEUN,3,Asian Only,158,3.078121955971167
+eligible_both_unimputed,RACEUN,6,More than one race reported,24,0.46756282875511396
+eligible_both_unimputed,RACEUN,5,American Indian/Alaska Native Only,19,0.3701539060977986
+eligible_both_unimputed,RACEUN,4,Native Hawaiian/Oth Pac Isl Only,19,0.3701539060977986
+eligible_both_unimputed,ETHUN,2,Not Hispanic or Latino,4691,91.38905123709331
+eligible_both_unimputed,ETHUN,1,Hispanic or Latino,442,8.610948762906682
+eligible_both_unimputed,RACER,1,White,3571,69.56945256185466
+eligible_both_unimputed,RACER,2,Black,1342,26.144554841223457
+eligible_both_unimputed,RACER,3,Other,220,4.285992596921878
+eligible_both_unimputed,ETHIM,2,Not Hispanic or Latino,4691,91.38905123709331
+eligible_both_unimputed,ETHIM,1,Hispanic or Latino,442,8.610948762906682
+eligible_both_unimputed,RACERETH,1,Non-Hispanic White,3160,61.56243911942334
+eligible_both_unimputed,RACERETH,2,Non-Hispanic Black,1321,25.73543736606273
+eligible_both_unimputed,RACERETH,3,Hispanic,442,8.610948762906682
+eligible_both_unimputed,RACERETH,4,Non-Hispanic Other,210,4.091174751607247
+eligible_both_unimputed,RACERFL,0,Not imputed,5133,100.0
+eligible_both_unimputed,ETHNICFL,0,Not imputed,5133,100.0
+eligible_both_unimputed,SEXFL,0,Not imputed,5127,99.88310929281123
+eligible_both_unimputed,SEXFL,1,Imputed,6,0.11689070718877849
+eligible_both_unimputed,AGEFL,0,Age calculated by NCHS based on reported date of birth,5131,99.96103643093707
+eligible_both_unimputed,AGEFL,1,Age entered in survey instrument without date of birth,2,0.03896356906292616
+eligible_both_unimputed,IMMEDR,3,Urgent,2926,57.00370153906098
+eligible_both_unimputed,IMMEDR,4,Semi-urgent,1272,24.78082992402104
+eligible_both_unimputed,IMMEDR,2,Emergent,784,15.273719072667056
+eligible_both_unimputed,IMMEDR,5,Nonurgent,95,1.8507695304889928
+eligible_both_unimputed,IMMEDR,1,Immediate,56,1.0909799337619326
+eligible_both_unimputed,DEPRN,not_recorded,not_recorded,4259,82.97292031950127
+eligible_both_unimputed,DEPRN,recorded,recorded,813,15.838690824079485
+eligible_both_unimputed,DEPRN,unknown_chronic_item,unknown_chronic_item,61,1.188388856419248

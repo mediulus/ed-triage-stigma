@@ -1,0 +1,13 @@
+race,ethnicity,recorded,not_recorded,unknown_chronic_item
+White Only,Hispanic or Latino,39,369,3
+White Only,Not Hispanic or Latino,580,2529,51
+Black/African American Only,Hispanic or Latino,3,18,0
+Black/African American Only,Not Hispanic or Latino,170,1145,6
+Asian Only,Hispanic or Latino,0,0,0
+Asian Only,Not Hispanic or Latino,10,147,1
+Native Hawaiian/Oth Pac Isl Only,Hispanic or Latino,0,0,0
+Native Hawaiian/Oth Pac Isl Only,Not Hispanic or Latino,2,17,0
+American Indian/Alaska Native Only,Hispanic or Latino,0,4,0
+American Indian/Alaska Native Only,Not Hispanic or Latino,3,12,0
+More than one race reported,Hispanic or Latino,2,4,0
+More than one race reported,Not Hispanic or Latino,4,14,0

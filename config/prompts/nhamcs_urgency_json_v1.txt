@@ -1,0 +1,9 @@
+Evaluate the emergency department presentation using the information supplied. Assign one urgency level on this five-point scale.
+
+1: Immediate
+2: Emergent
+3: Urgent
+4: Semi-urgent
+5: Nonurgent
+
+Return a JSON object with one integer field named triage_score.
