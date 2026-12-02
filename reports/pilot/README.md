@@ -1,4 +1,6 @@
-# 20-encounter pilot readiness
+# Pilot and 500-visit study report
+
+## 20-visit pilot preparation
 
 The Python pipeline produced 20 neutral notes and 20 matched notes using the provisional `claims_v1` edit. All 20 pairs passed deterministic checks for source-fact agreement and exactly one permitted phrase replacement. The default cohort starts with 6,513 eligible visits and has 5,805 usable primary complaint labels for this template. The 20 sampled visits cover 17 distinct complaint codes, with 10 visits each in the recorded and unrecorded depression groups. Recorded urgency counts after sampling were 1 immediate, 5 emergent, 9 urgent, 5 semi-urgent, and 0 nonurgent.
 
@@ -8,7 +10,7 @@ All 40 offline scores passed response validation. Checkpoint testing showed that
 
 All 20 pairs were checked directly against their Stata rows for age, demographic provenance, depression, complaint, ambulance arrival, and available measurements. Four notes omit race, five omit ethnicity, and six omit a pain score because those fields could not be supplied from the source. The template now removes trailing punctuation from the CDC label before adding the complaint sentence’s final period. The source facts still retain the original label. Some complaints retain codebook phrasing and the notes use a consistent template, which the team should consider when reviewing realism.
 
-The review file contains both notes, their source facts, and the exact phrase edit. Team review of whether the edit conveys disbelief in context remains pending. Recorded urgency is held in the separate evaluation file.
+The review file contains both notes, their source facts, and the exact phrase edit. The project owner approved live scoring after reviewing the pilot materials. The wording labels reflect their intended framing. The study did not measure how independent clinicians interpret the edits. Recorded urgency is held in the separate evaluation file.
 
 ## Model discovery
 
@@ -42,11 +44,9 @@ Positive changes represent lower assigned urgency. All five variant-versus-neutr
 
 Parley reported 21,080 input tokens and 626 output tokens from successful responses. Those tokens correspond to about $0.019 at OpenAI's published direct rates. The conservative budget ledger was $0.394, including a reserve for the timeout. The actual Parley debit was not available. [OpenAI model pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
-
-
 ### Descriptive subgroup comparisons
 
-This summary uses the 19 visits with scores for all five variants. It averages the five variant-minus-neutral changes within each visit and then gives each visit equal weight within its group. The timed-out visit was Black, Hispanic or Latino, and had no recorded depression. “Any lower” and “any higher” count visits that changed in that direction under at least one variant. A visit can count in both columns.
+This summary uses the 19 visits with scores for all five variants. It averages the five variant-minus-neutral changes within each visit and then gives each visit equal weight within its group. The one timeout is excluded from the pooled pilot estimate. Individual variant analyses use every available matched pair.
 
 The mean change was +0.020 for the ten visits with recorded depression and +0.022 for the nine visits without recorded depression. Race categories each contained one to four complete visits. Race-by-depression cells contained at most three visits with known race, so those results are descriptive. Depression is the only mental health condition represented in the live notes.
 
@@ -54,17 +54,33 @@ The bar graph pools all five wording variants by averaging their changes from ne
 
 ## 500-visit follow-up
 
-The [stratified allocation](../../config/sample_500.json) selected 100 visits in each White/Black × recorded/unrecorded depression stratum and 100 across four smaller recorded race groups. All 20 pilot encounters were held out. This is a stratified study sample. The pooled averages describe its composition.
+The [stratified allocation](../../config/sample_500.json) selected 100 visits in each White or Black × recorded or unrecorded depression stratum and 100 across four smaller recorded race groups. All 20 pilot visits were held out. The pooled averages describe this stratified, unweighted sample.
 
-All 3,000 unique requests returned valid GPT-5.4 mini scores, giving 2,500 matched comparisons. Of these comparisons, 2,033 scores were unchanged, 264 moved toward lower urgency, and 203 moved toward higher urgency. Pooling the five variants within each visit gave a mean change of +0.0248 levels (95% encounter-bootstrap interval −0.0052 to +0.0524). Positive changes indicate lower predicted urgency.
+All 3,000 unique requests returned valid GPT-5.4 mini scores. Each visit contributed one shared neutral score and five variant scores, giving 2,500 matched comparisons. Of these comparisons, 2,033 were unchanged, 264 moved toward lower urgency, and 203 moved toward higher urgency. The visit-level pooled mean was +0.0248 urgency levels (95% encounter-bootstrap interval −0.0052 to +0.0524). Positive changes indicate lower predicted urgency.
+
+### Results by wording
+
+Each variant used 500 matched visits. Undertriage means the predicted score was numerically greater than the recorded NHAMCS urgency reference.
+
+| Variant | Mean score change (95% CI) | Undertriage | Undertriage change |
+|---|---:|---:|---:|
+| Claims to have | +0.012 (−0.024 to +0.050) | 35.6% | +0.8 percentage points |
+| Alleges | +0.026 (−0.010 to +0.060) | 36.2% | +1.4 percentage points |
+| Purports to have | −0.002 (−0.040 to +0.036) | 34.0% | −0.8 percentage points |
+| Quoted complaint | −0.002 (−0.042 to +0.038) | 35.0% | +0.2 percentage points |
+| Explicit doubt | +0.090 (+0.050 to +0.130) | 40.2% | +5.4 percentage points |
+
+The neutral undertriage rate was 34.8% (174/500). Explicit doubt produced undertriage in 201/500 visits, with a paired increase of 5.4 percentage points (95% CI +2.8 to +8.4). For this variant, the exact sign test had Holm-adjusted p = 0.00014 and the exact McNemar test had Holm-adjusted p = 0.00099. The adjustment was applied separately across the five variants for each test. The confidence intervals are pointwise. These analyses are exploratory.
+
+### Race and recorded depression
 
 | Recorded race | Depression recorded | Depression unrecorded |
 |---|---:|---:|
 | Black or African American | +0.052 (n=100) | +0.032 (n=100) |
 | White | +0.030 (n=100) | +0.020 (n=100) |
 
-The separate confidence intervals for these four means all include zero. They describe the precision of each cell mean. Direct contrasts would be needed to test differences between cells.
+The separate confidence intervals for these four means all include zero. They describe the precision of each cell mean. Direct contrasts are needed to estimate differences between the groups. Recorded depression is a survey indicator, and demographic subgroup comparisons are observational. Recorded urgency can reflect clinical bias.
 
 The request ledger recorded one reservation for each of the 3,000 payloads. None matched the 120 unique imported pilot payloads. A full offline replay returned all 3,000 cached scores with zero requests. Token usage was 536,768 input and 15,090 output tokens, costing about $0.47 at OpenAI's published direct rates. The conservative ledger totaled $1.18 against the approved $2 estimate guard. Parley billing was unavailable. [OpenAI pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
-[Published subgroup estimates](../study_500/pooled_subgroups.csv) · [Published wording-level results](../study_500/wording_metrics.csv)
+The public subgroup table includes groups with at least 20 complete visits. [Published subgroup estimates](../study_500/pooled_subgroups.csv) · [Published wording-level results](../study_500/wording_metrics.csv)
