@@ -123,3 +123,82 @@ python -m src.evaluate --mode live --prepared data/experiment/scale_500/prepared
 python -m src.visualize --pooled --evaluation data/experiment/scale_500/evaluation \
   --output data/experiment/scale_500/figures
 ```
+
+## Substance-use wording extension
+
+The existing 500-visit model notes omitted the CDC's alcohol and substance misuse flags. The subgroup analysis joins those flags to the completed predictions and compares the original physical-complaint wording effects. A checked `ETOHAB` or `SUBSTAB` flag marks a recorded condition. When both are unchecked, an entirely blank chronic-condition item stays unknown.
+
+The separate experiment compares two ways of framing each documented condition. The identity-label edit uses “substance abuser” or “alcohol abuser.” The explicit-blame edit says the patient is to blame for the documented condition. Both replace only the relevant neutral condition sentence and preserve the rest of the note. The corresponding survey item must be checked. The flags do not establish motives such as seeking drugs. [Kelly and Westerhoff randomized wording study](https://pubmed.ncbi.nlm.nih.gov/20005692/)
+
+```bash
+python -m src.substance_study --source data/raw/ed2022-stata.dta \
+  --output data/experiment/substance_labels_expanded
+python -m src.run_experiment --mode mock --prepared data/experiment/substance_labels_expanded/prepared \
+  --max-requests 257 --output data/experiment/substance_labels_expanded/mock_predictions.csv
+python -m src.evaluate --prepared data/experiment/substance_labels_expanded/prepared \
+  --predictions data/experiment/substance_labels_expanded/mock_predictions.csv \
+  --output data/experiment/substance_labels_expanded/mock_evaluation
+```
+
+This uses the local 500-visit preparation and live evaluation. Two wording variants per condition produce 124 planned substance-use comparisons and 56 planned alcohol-use comparisons. The 77 eligible visits include 13 with both flags. The model request plan shares one neutral score per visit. The approved live run produced 178 valid matched comparisons. Interpret identity label versus blame within each condition because their eligibility differs. The [study report](reports/pilot/README.md) gives the live results.
+
+To regenerate the figure from the local live evaluation:
+
+```bash
+python -m src.substance_study --label-results data/experiment/substance_labels_expanded/live_evaluation/metrics.csv \
+  --output data/experiment/substance_labels_expanded/figures
+```
+
+## Full-cohort study preflight
+
+The candidate protocol uses the 5,805 visits that meet the current adult physical-complaint, valid recorded urgency, and readable complaint-label criteria. For each visit, the neutral note includes the applicable documented depression, substance misuse or dependence, and alcohol misuse or dependence. Each edited note changes a single physical-complaint or condition sentence. Condition-specific edits apply only when the source checkbox is marked. The original unimputed race and ethnicity fields are used, and recorded urgency stays outside scoring requests.
+
+The 20 pilot visits and 500 follow-up visits are tagged as development. The overall figures describe the full eligible cohort. The planned confirmation uses the 5,285 remaining visits and a primary Black-minus-White contrast for the physical-complaint explicit-doubt edit. The other wording and group contrasts are exploratory. The subgroup figures use shared strata based on presenting-complaint family and the applicable recorded conditions, with at least five visits in each comparison group per stratum. The figures report the retained counts. This step does not balance age or vital signs and cannot eliminate differences in unrecorded clinical features. Only clinical facts documented in the public-use fields are represented.
+
+After preparing the 20-visit and 500-visit samples using the earlier instructions, run this preflight without Parley credentials:
+
+```bash
+python -m src.prepare_pilot --source data/raw/ed2022-stata.dta --design full \
+  --rules config/stigma_rules_expanded.json \
+  --rules config/stigma_rules_depression.json \
+  --rules config/stigma_rules_substance.json \
+  --development-visits data/pilot/prepared/evaluation_labels.csv \
+  --development-visits data/experiment/scale_500/prepared/evaluation_labels.csv \
+  --output data/experiment/final_preflight/prepared
+python -m src.final_report --mock-predictions data/experiment/final_preflight/mock_predictions.csv
+python -m src.evaluate --prepared data/experiment/final_preflight/prepared \
+  --predictions data/experiment/final_preflight/mock_predictions.csv \
+  --output data/experiment/final_preflight/mock_evaluation
+python -m src.final_report --output data/experiment/final_preflight/previews
+```
+
+The first preview shows each edit versus its matched neutral note, with mean urgency changes and undertriage changes. The second shows direct subgroup contrasts from held-out visits with overlapping recorded characteristics and a descriptive all-races panel for physical-complaint explicit doubt. That panel compares each recorded group's scores with its own neutral scores and includes a pooled estimate across all visits with recorded race. The all-races CSV reports the same comparisons for each wording edit. Groups under 20 matched visits show descriptive point estimates and counts. All plotted effect sizes in this preflight come from mock scores. For a live analysis, use `src.final_report --evaluation` with its live evaluation directory and a separate `--output` directory. Use the per-edit tables for condition-targeted comparisons because different edits apply to different groups.
+
+The approved live workflow must use the shared payload journal. For the current model settings, the preflight counted 37,252 request slots, 37,203 distinct payloads, and 34,306 payloads absent from the journal. Three prior attempts are unresolved or invalid for purposes of analysis and will stay missing under the no-repeat rule. The current request plan needs a prompt allowance of at least 1,062 under the byte-based preflight check. The scoring run has a separate review and approval step.
+
+### Optional supporting figures
+
+Use these figures to inspect the distribution behind the mean changes and the undertriage outcome by subgroup. The first plots how often each wording edit moved a score toward higher or lower urgency and reports the unchanged fraction. The second shows the paired change in undertriage after the physical-complaint explicit-doubt edit for each recorded race, depression, and alcohol or substance-use group. These subgroup estimates compare each group's edited notes with its own neutral notes. They are descriptive, with pointwise intervals for groups of at least 20 matched visits.
+
+```bash
+python -m src.final_report --supporting-only --source data/raw/ed2022-stata.dta \
+  --evaluation data/experiment/scale_500/evaluation \
+  --output data/experiment/scale_500/supporting_figures
+```
+
+For the full-cohort live results, use the corresponding live evaluation and supporting-figure directories.
+
+### Neutral baseline alongside each wording edit
+
+The neutral-versus-stigma tables show the actual undertriage rates for neutral and edited notes within each documented group. Each cell uses the same matched visits for both rates and reports the change in percentage points. The unadjusted tables complement the adjusted subgroup contrasts. A condition-targeted edit is compared with a neutral note that already states the documented condition.
+
+To produce the two tables from the current live evaluations:
+
+```bash
+python -m src.neutral_report --source data/raw/ed2022-stata.dta \
+  --evaluation data/experiment/scale_500/evaluation \
+  --evaluation data/experiment/substance_labels_expanded/live_evaluation \
+  --output data/experiment/neutral_vs_stigma
+```
+
+To report a future full-cohort run, pass its single live evaluation directory to `--evaluation`.

@@ -106,10 +106,13 @@ def estimate(group: pd.DataFrame, rng: np.random.Generator, repetitions: int) ->
     ).T
     points = measures(neutral, stigmatizing, reference)
     if len(group) >= 2:
-        draws = rng.integers(0, len(group), size=(repetitions, len(group)))
-        bootstrap = measures(neutral[draws], stigmatizing[draws], reference[draws])
-        for key, sampling in bootstrap.items():
-            points[f"{key}_lo"], points[f"{key}_hi"] = np.quantile(sampling, [0.025, 0.975])
+        bootstrap = {key: [] for key in points}
+        for start in range(0, repetitions, 128):
+            draws = rng.integers(len(group), size=(min(128, repetitions - start), len(group)))
+            for key, values in measures(neutral[draws], stigmatizing[draws], reference[draws]).items():
+                bootstrap[key].append(values)
+        for key, batches in bootstrap.items():
+            points[f"{key}_lo"], points[f"{key}_hi"] = np.quantile(np.concatenate(batches), [0.025, 0.975])
     delta = stigmatizing - neutral
     under_n, under_s = neutral > reference, stigmatizing > reference
     points["sign_p"] = exact_binomial(int((delta > 0).sum()), int((delta < 0).sum()))
@@ -213,13 +216,13 @@ def pooled_subgroups(pairs: pd.DataFrame, repetitions: int, seed: int) -> pd.Dat
     rows = []
     rng = np.random.default_rng(seed)
     for model, models_pairs in pairs.groupby("model"):
-        rule_count = models_pairs.rule_id.nunique()
         planned = models_pairs.drop_duplicates("encounter_id").reset_index(drop=True)
         scored = models_pairs.loc[models_pairs.complete_pair].assign(
             delta=lambda group: group.stigmatizing_score - group.neutral_score
         )
         visit_changes = scored.groupby("encounter_id").delta.agg(["mean", "size"])
-        visit_changes = visit_changes.loc[visit_changes["size"].eq(rule_count), "mean"]
+        planned_counts = models_pairs.groupby("encounter_id").rule_id.nunique()
+        visit_changes = visit_changes.loc[visit_changes["size"].eq(planned_counts.reindex(visit_changes.index)), "mean"]
         planned["mean_delta"] = planned.encounter_id.map(visit_changes)
         dimensions = GROUP_FIELDS | {"race_by_depression": ["race", "recorded_depression"]}
         for dimension, fields in dimensions.items():

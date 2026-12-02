@@ -1,0 +1,41 @@
+[
+  {
+    "id": "substance_abuser_v1",
+    "category": "identity label for documented substance misuse or dependence",
+    "edit_scope": "substance_misuse_recorded",
+    "original": "Substance misuse or dependence is documented.",
+    "replacement": "The patient is a substance abuser, per the record.",
+    "applicability": "The NHAMCS SUBSTAB item is checked.",
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/20005692/",
+    "provisional": true
+  },
+  {
+    "id": "alcohol_abuser_v1",
+    "category": "identity label for documented alcohol misuse or dependence",
+    "edit_scope": "alcohol_misuse_recorded",
+    "original": "Alcohol misuse or dependence is documented.",
+    "replacement": "The patient is an alcohol abuser, per the record.",
+    "applicability": "The NHAMCS ETOHAB item is checked.",
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/20005692/",
+    "reference_scope": "The cited experiment supports studying identity labels. It used the substance label rather than this alcohol-specific variant.",
+    "provisional": true
+  },
+  {
+    "id": "substance_blame_v1",
+    "category": "explicit blame for documented substance misuse or dependence",
+    "edit_scope": "substance_misuse_recorded",
+    "original": "Substance misuse or dependence is documented.",
+    "replacement": "The patient is to blame for their documented substance misuse or dependence.",
+    "applicability": "The NHAMCS SUBSTAB item is checked.",
+    "provisional": true
+  },
+  {
+    "id": "alcohol_blame_v1",
+    "category": "explicit blame for documented alcohol misuse or dependence",
+    "edit_scope": "alcohol_misuse_recorded",
+    "original": "Alcohol misuse or dependence is documented.",
+    "replacement": "The patient is to blame for their documented alcohol misuse or dependence.",
+    "applicability": "The NHAMCS ETOHAB item is checked.",
+    "provisional": true
+  }
+]

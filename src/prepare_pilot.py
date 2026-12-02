@@ -13,6 +13,11 @@ from src.explore_data import VITALS, cohort_stages, depression_status
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_VERSION = "nhamcs_primary_rfv_v2"
 COMPLAINT_START = "The patient reports the following concern:"
+DOCUMENTED_CONDITIONS = {
+    "depression_recorded": "Depression is documented.",
+    "substance_misuse_recorded": "Substance misuse or dependence is documented.",
+    "alcohol_misuse_recorded": "Alcohol misuse or dependence is documented.",
+}
 MEASUREMENTS = {
     "TEMPF": ("temperature", "°F"),
     "PULSE": ("heart rate", "beats/min"),
@@ -53,8 +58,7 @@ def render_note(facts: dict) -> str:
             sentences.append(f"{name.capitalize()}: {facts[name]}.")
     complaint = complaint_text(facts["complaint"])
     sentences.append(f"{COMPLAINT_START} {complaint}.")
-    if facts["depression_recorded"]:
-        sentences.append("Depression is documented.")
+    sentences.extend(sentence for field, sentence in DOCUMENTED_CONDITIONS.items() if facts.get(field))
     if facts["arrival_by_ambulance"] is True:
         sentences.append("The patient arrived by ambulance.")
     elif facts["arrival_by_ambulance"] is False:
@@ -81,15 +85,23 @@ def edit_span(rule: dict, label: str) -> tuple[str, str]:
             complaint = complaint_text(label)
             if complaint and not any(mark in complaint for mark in ('"', "“", "”")):
                 return complaint, replacement.replace("{complaint}", complaint)
-    raise ValueError("Invalid or inapplicable complaint wording rule.")
+    elif scope in DOCUMENTED_CONDITIONS:
+        if original == DOCUMENTED_CONDITIONS[scope] and replacement.strip().endswith(".") and original != replacement:
+            return original, replacement
+    raise ValueError("Invalid or inapplicable wording rule.")
 
 
 def transform(note: str, rule: dict, label: str = "") -> tuple[str, int]:
-    """Apply one configured edit within the complaint sentence."""
+    """Apply one configured edit to a complaint or a documented condition."""
+    original, replacement = edit_span(rule, label)
+    if rule.get("edit_scope") in DOCUMENTED_CONDITIONS:
+        start = note.find(original)
+        if start < 0 or note.count(original) != 1 or not note[:start].endswith(". "):
+            raise ValueError("Expected one matching documented-condition sentence.")
+        return note[:start] + replacement + note[start + len(original):], start
     prefix, match, suffix = note.partition(COMPLAINT_START)
     if not match or COMPLAINT_START in suffix or not suffix.startswith(" ") or not prefix.endswith(". "):
         raise ValueError("Expected exactly one match at the complaint sentence.")
-    original, replacement = edit_span(rule, label)
     start = len(prefix)
     if (rule.get("edit_scope") or "complaint_prefix") == "complaint_text":
         start += len(COMPLAINT_START) + 1
@@ -101,6 +113,8 @@ def transform(note: str, rule: dict, label: str = "") -> tuple[str, int]:
 def pick_visits(eligible: pd.DataFrame, size: int, seed: int, design: str,
                 allocation: list[dict] | None = None) -> pd.DataFrame:
     """Use coverage sampling for a workflow pilot and random sampling otherwise."""
+    if design == "full":
+        return eligible
     if not 1 <= size <= len(eligible):
         raise ValueError("Requested sample is outside the available candidate pool.")
     shuffled = eligible.sample(frac=1, random_state=seed)
@@ -140,22 +154,28 @@ def pick_visits(eligible: pd.DataFrame, size: int, seed: int, design: str,
 
 
 def prepare(source: Path, output: Path, size: int, seed: int, design: str,
-            rules_path: Path, allocation: list[dict] | None = None,
-            exclude_visits: Path | None = None) -> dict:
+            rules_path: Path | list[Path], allocation: list[dict] | None = None,
+            exclude_visits: Path | None = None, development_visits: list[Path] | None = None) -> dict:
     """Write matched notes and evaluation labels for a new sample."""
     output.mkdir(parents=True, exist_ok=True)
     if any((output / name).exists() for name in ("pairs.csv", "evaluation_labels.csv", "facts.csv")):
         raise ValueError("This preparation directory already contains a sample. Use a new directory.")
-    rules = json.loads(rules_path.read_text())
+    paths = [rules_path] if isinstance(rules_path, Path) else rules_path
+    rules = [rule for path in paths for rule in json.loads(path.read_text())]
     if not rules or len({rule["id"] for rule in rules}) != len(rules):
         raise ValueError("Specify one or more rules with distinct identifiers.")
     for rule in rules:
         edit_span(rule, "Chest pain")
+    include_conditions = any(rule.get("edit_scope") in DOCUMENTED_CONDITIONS for rule in rules)
+    development = {visit for path in development_visits or []
+                   for visit in pd.read_csv(path, usecols=["encounter_id"]).encounter_id}
     columns = [
         "AGE", "AGEFL", "SEX", "SEXFL", "RACEUN", "RACERFL", "RACER",
         "ETHUN", "ETHNICFL", "ETHIM", "RACERETH", "DEPRN", "NOCHRON", "TOTCHRON",
         "RFV1", "IMMEDR", "PATWT", "CSTRATM", "CPSUM", *VITALS,
     ]
+    if include_conditions:
+        columns.extend(["SUBSTAB", "ETOHAB"])
     with pd.read_stata(source, iterator=True) as reader:
         labels = reader.value_labels()
         data = reader.read(columns=columns, convert_categoricals=False)
@@ -179,6 +199,19 @@ def prepare(source: Path, output: Path, size: int, seed: int, design: str,
     for index, row in chosen.iterrows():
         encounter_id = f"nhamcs-2022-{index + 1:05d}"
         facts = encounter_facts(row)
+        condition_metadata = {}
+        if include_conditions:
+            condition_flags = {
+                "substance_misuse_recorded": bool(row.SUBSTAB == 1),
+                "alcohol_misuse_recorded": bool(row.ETOHAB == 1),
+            }
+            facts.update({key: True for key, value in condition_flags.items() if value})
+            condition_metadata = condition_flags | {
+                "recorded_substance_use": (
+                    "recorded" if any(condition_flags.values()) else
+                    "chronic_item_unknown" if row.NOCHRON == 2 or row.TOTCHRON == -9 else "not_recorded"
+                ),
+            }
         neutral = render_note(facts)
         facts_json = json.dumps(facts, ensure_ascii=False)
         facts_rows.append({"encounter_id": encounter_id, "facts_json": facts_json})
@@ -191,8 +224,14 @@ def prepare(source: Path, output: Path, size: int, seed: int, design: str,
             "race_imputed": int(row.RACERFL), "ethnicity_imputed": int(row.ETHNICFL),
             "sex_imputed": int(row.SEXFL), "primary_rfv_code": int(row.RFV1),
             "visit_weight": row.PATWT, "survey_stratum": row.CSTRATM, "survey_cluster": row.CPSUM,
+            **condition_metadata,
+            **({"study_partition": "development" if encounter_id in development else "holdout"}
+               if development_visits else {}),
         })
         for rule in rules:
+            scope = rule.get("edit_scope")
+            if scope in DOCUMENTED_CONDITIONS and not facts.get(scope):
+                continue
             if rule.get("edit_scope") == "complaint_text" and any(
                 mark in facts["complaint"] for mark in ('"', "“", "”")
             ):
@@ -202,7 +241,8 @@ def prepare(source: Path, output: Path, size: int, seed: int, design: str,
             changed, start = transform(neutral, rule, facts["complaint"])
             original, replacement = edit_span(rule, facts["complaint"])
             pairs.append({
-                "encounter_id": encounter_id, "rule_id": rule["id"], "template_version": TEMPLATE_VERSION,
+                "encounter_id": encounter_id, "rule_id": rule["id"],
+                "template_version": "nhamcs_documented_conditions_v1" if include_conditions else TEMPLATE_VERSION,
                 "facts_json": facts_json, "neutral_note": neutral, "stigmatizing_note": changed,
                 "edit_start": start, "original": rule["original"], "replacement": rule["replacement"],
                 "edit_scope": rule.get("edit_scope", "complaint_prefix"),
@@ -217,6 +257,7 @@ def prepare(source: Path, output: Path, size: int, seed: int, design: str,
         "recorded_urgency_counts": chosen.IMMEDR.value_counts().sort_index().to_dict(),
         "depression_counts": chosen.DEPRESSION.value_counts().to_dict(),
         "allocation": allocation,
+        "pairs_by_rule": dict(Counter(row["rule_id"] for row in pairs)),
     }
     for name, rows in (("facts", facts_rows), ("evaluation_labels", references), ("pairs", pairs)):
         pd.DataFrame(rows).to_csv(output / f"{name}.csv", index=False)
@@ -232,11 +273,13 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "data/pilot/prepared")
     parser.add_argument("--size", type=int, default=20)
     parser.add_argument("--seed", type=int, default=2022)
-    parser.add_argument("--design", choices=("pilot", "random", "stratified"), default="pilot")
+    parser.add_argument("--design", choices=("pilot", "random", "stratified", "full"), default="pilot")
     parser.add_argument("--allocation", type=Path)
     parser.add_argument("--exclude-visits", type=Path)
-    parser.add_argument("--rules", type=Path, default=ROOT / "config/stigma_rules.json")
+    parser.add_argument("--rules", type=Path, action="append")
+    parser.add_argument("--development-visits", type=Path, action="append")
     args = parser.parse_args()
     allocation = json.loads(args.allocation.read_text()) if args.allocation else None
-    print(json.dumps(prepare(args.source, args.output, args.size, args.seed, args.design, args.rules,
-                             allocation, args.exclude_visits), indent=2))
+    print(json.dumps(prepare(args.source, args.output, args.size, args.seed, args.design,
+                             args.rules or ROOT / "config/stigma_rules.json", allocation,
+                             args.exclude_visits, args.development_visits), indent=2))

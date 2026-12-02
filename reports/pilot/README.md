@@ -84,3 +84,26 @@ The separate confidence intervals for these four means all include zero. They de
 The request ledger recorded one reservation for each of the 3,000 payloads. None matched the 120 unique imported pilot payloads. A full offline replay returned all 3,000 cached scores with zero requests. Token usage was 536,768 input and 15,090 output tokens, costing about $0.47 at OpenAI's published direct rates. The conservative ledger totaled $1.18 against the approved $2 estimate guard. Parley billing was unavailable. [OpenAI pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
 The public subgroup table includes groups with at least 20 complete visits. [Published subgroup estimates](../study_500/pooled_subgroups.csv) · [Published wording-level results](../study_500/wording_metrics.csv)
+
+## Substance-use wording follow-up
+
+Within the 500-visit study, 77 visits had a recorded alcohol or substance-use condition. The follow-up added the applicable condition to the neutral note and changed one condition sentence at a time. The edits used an identity label or explicitly assigned blame. Thirteen visits had both conditions recorded. Their variants shared the same neutral note and each targeted just one condition.
+
+The live GPT-5.4 mini run sent 257 unique requests and returned 255 valid scores. Two edited-note responses ended with a content-filter status, one for each explicit-blame variant. They were excluded from the corresponding comparisons and were not retried. The remaining scores yielded 178 matched comparisons.
+
+| Edit | Matched visits | Mean score change (95% CI) | Undertriage change |
+|---|---:|---:|---:|
+| Substance-use identity label | 62 | +0.065 (−0.048 to +0.161) | +1.6 percentage points |
+| Substance-use explicit blame | 61 | +0.115 (+0.016 to +0.213) | +4.9 percentage points |
+| Alcohol-use identity label | 28 | +0.036 (−0.107 to +0.179) | 0.0 percentage points |
+| Alcohol-use explicit blame | 27 | +0.111 (−0.037 to +0.259) | +7.4 percentage points |
+
+Positive score changes mean lower predicted urgency. Undertriage compares predicted urgency with the recorded NHAMCS reference. The point estimates for explicit blame were larger than those for the identity labels. The 95% intervals for the direct paired differences between blame and identity label included zero in both conditions. The interval for substance-use blame versus neutral excludes zero before adjustment, while the Holm-adjusted exact sign test gave p = 0.262. The results are exploratory.
+
+The request ledger recorded one reservation per payload. Reported usage corresponds to about $0.043 at OpenAI's direct rates, and the conservative planning ledger totaled about $0.108. Parley charges are unverified. [OpenAI pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+### Observed Black and White groups with the same documented-condition mix
+
+An exploratory comparison uses 200 Black visits and 200 White visits from the 500-visit follow-up. The race labels are the original unimputed labels. For each group, the analysis computes matched wording effects within every jointly observed combination of recorded depression, substance misuse or dependence, and alcohol misuse or dependence. Group estimates use the same weights, based on the combined Black and White sample's distribution across the seven shared strata. The 95% pointwise bootstrap intervals resample visits within race and condition strata with these weights fixed. The smallest cell within either race group contains two visits.
+
+Across the five physical-complaint edits, standardized mean changes were +0.041 for Black visits and +0.010 for White visits. The Black-minus-White difference was +0.031 urgency levels (95% CI −0.036 to +0.097). For the physical-complaint explicit-doubt edit, the corresponding means were +0.149 and +0.041, for a difference of +0.108 (95% CI +0.012 to +0.202). The explicit-doubt comparison is exploratory and was selected after examining the earlier wording results. It has a pointwise interval and the comparison did not standardize presenting complaints, initial measurements, or other case characteristics. The original notes used documented depression and omitted the alcohol and substance flags. Those flags were used here for analysis. These observational race contrasts describe the matched wording response across groups in the study sample.

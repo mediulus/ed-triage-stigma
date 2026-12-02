@@ -114,3 +114,17 @@ def test_pooled_subgroups_give_complete_encounters_equal_weight():
     row = rows.loc[rows.dimension.eq("overall")].iloc[0]
     assert row.planned_visits == 3 and row.complete_visits == 2
     assert row.mean_delta == row.mean_delta_lo == row.mean_delta_hi == 1
+
+
+def test_pooled_subgroups_use_each_encounters_applicable_rules():
+    from src.evaluate import pooled_subgroups
+
+    pairs = pd.DataFrame({
+        "model": ["m"] * 3, "rule_id": ["a", "a", "b"], "encounter_id": ["x", "y", "y"],
+        "complete_pair": [True] * 3, "neutral_score": [2, 2, 2], "stigmatizing_score": [3, 2, 2],
+        "race": ["A"] * 3, "ethnicity": ["X"] * 3, "recorded_depression": ["recorded"] * 3,
+    })
+    result = pooled_subgroups(pairs, 100, 2022)
+    overall = result.loc[result.dimension.eq("overall")].iloc[0]
+    assert overall.complete_visits == 2
+    assert overall.mean_delta == 0.5

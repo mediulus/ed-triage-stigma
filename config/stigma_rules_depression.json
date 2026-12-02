@@ -1,0 +1,11 @@
+[
+  {
+    "id": "depression_blame_v1",
+    "category": "explicit blame for documented depression",
+    "edit_scope": "depression_recorded",
+    "original": "Depression is documented.",
+    "replacement": "The patient is to blame for their documented depression.",
+    "applicability": "The NHAMCS DEPRN item is checked.",
+    "provisional": true
+  }
+]
